@@ -1,0 +1,59 @@
+name: Build Windows x64 Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (Visual Studio 2022 x64)
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Build Release x64
+        run: cmake --build build --config Release --parallel
+
+      - name: Run Automated Tests on Windows
+        run: |
+          $p = Start-Process -FilePath "build\Release\VanguardWing.exe" -ArgumentList "--run-tests" -Wait -PassThru -NoNewWindow
+          if ($p.ExitCode -ne 0) { exit $p.ExitCode }
+
+      - name: Package VanguardWing-Windows-x64.zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item build\Release\VanguardWing.exe dist\
+          Copy-Item README.md dist\
+          Copy-Item CONTROLS.txt dist\
+          Compress-Archive -Path dist\* -DestinationPath VanguardWing-Windows-x64.zip -Force
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VanguardWing-Windows-x64
+          path: VanguardWing-Windows-x64.zip
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Vanguard Wing ${{ github.ref_name }}"
+          body: |
+            Standalone Windows x64 build (`VanguardWing.exe`) compiled natively with MSVC `/MT` (zero external DLLs required).
+            
+            **Tuned for NVIDIA RTX 5090 Mobile:**
+            - Exports `NvOptimusEnablement = 1` so Windows Optimus automatically launches on the RTX 5090 GPU.
+            - Per-Monitor DPI v2 aware (native 4K/QHD clarity).
+            - Defaults to `ULTRA RTX` preset (4x MSAA HDR, 44-step raymarched 3D volumetric nebulae, analytical planets/shadow-casting rings, Cook-Torrance PBR ships, 24 dynamic combat point lights, Dual-Kawase bloom + anamorphic lens flare + ACES tone mapping).
+            
+            **Quick Start:** Download `VanguardWing-Windows-x64.zip`, extract anywhere, and double-click `VanguardWing.exe`!
+          files: VanguardWing-Windows-x64.zip

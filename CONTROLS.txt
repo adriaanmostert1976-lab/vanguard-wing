@@ -1,0 +1,54 @@
+=================================================================
+  VANGUARD WING — FLIGHT & COMBAT CONTROLS
+=================================================================
+
+FLIGHT CONTROLS (Mouse & Keyboard)
+  Mouse Move             Pitch & Yaw (virtual flight yoke)
+  A / D                  Roll Left / Right
+  W / S  (or + / -)      Throttle Up / Down (also Mouse Wheel)
+  \ (Backslash)          Match Target Speed
+  Tab / Shift            Afterburner Boost
+  Arrow Keys             Alternate Keyboard Pitch / Yaw
+  V                      Toggle Cockpit / External Chase Camera
+  F11 / Alt+Enter        Toggle Borderless Fullscreen / Windowed
+
+WEAPONS & COUNTERMEASURES
+  Left Click / Space     Fire Primary Guns
+  G                      Toggle Dual / Quad Guns
+  Right Click / E        Fire Locked Missile / Proton Torpedo
+  M                      Cycle Missile Type (Heatseeker / Image-Rec / Proton Torp)
+  C                      Eject Decoy Flare (breaks incoming missile lock!)
+
+TARGETING & NAVIGATION
+  T                      Cycle All Targets
+  R                      Cycle Nearest Hostile Target
+  N                      Auto-Nav Jump (when current waypoint is clear)
+
+POWER ALLOCATION
+  1                      Weapons Priority (1.65x gun capacitor regen)
+  2                      Shields Priority (1.75x shield recharge)
+  3                      Engines Priority (1.22x speed & boost regen)
+  4                      Balanced Power Distribution
+
+WINGMAN RADIO COMMANDS
+  F1                     Attack My Target
+  F2                     Form On Me
+  F3                     Break & Attack
+  F4                     Return to Carrier (TCS Sovereign)
+
+SYSTEM & GRAPHICS
+  F5                     Cycle Graphics Preset (ULTRA RTX / HIGH / BALANCED)
+  Esc                    Pause / Settings Menu
+
+XBOX / XINPUT GAMEPAD (Auto-Detected with Rumble Feedback)
+  Left Stick             Pitch & Yaw
+  Right Stick X / LB/RB  Roll Left / Right
+  Right Trigger (RT)     Fire Primary Guns
+  Left Trigger (LT)      Afterburner
+  B                      Fire Missile / Torpedo
+  X                      Cycle Missile Type
+  Y                      Cycle Target
+  A                      Confirm / Launch (menus)
+  D-Pad                  Power Allocation (Left=WPN, Up=SHD, Right=ENG, Down=BAL)
+  Start                  Pause / Resume
+=================================================================
